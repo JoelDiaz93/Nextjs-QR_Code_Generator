@@ -22,7 +22,7 @@
 - [x] GitHub Actions quality gates
 
 ## v1.1 — Product completeness
-- [ ] EF Core migrations instead of `EnsureCreated`
+- [ ] Generate, review and commit `InitialCreate` EF migration (tooling and production migration mode are prepared)
 - [ ] HttpOnly cookie/BFF session model
 - [ ] refresh-token rotation and revocation
 - [ ] email verification/password recovery

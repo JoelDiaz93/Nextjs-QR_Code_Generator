@@ -1,11 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using QRFlow.Application.Auth;
 
 namespace QRFlow.Api.Controllers;
 
 [ApiController]
 [AllowAnonymous]
+[EnableRateLimiting("auth")]
 [Route("api/auth")]
 public sealed class AuthController(IAuthService authService) : ControllerBase
 {

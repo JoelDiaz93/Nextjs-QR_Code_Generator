@@ -30,6 +30,7 @@ services:
       Jwt__LifetimeMinutes: 120
       PublicApiBaseUrl: http://localhost:8081
       AllowedOrigins__0: http://localhost:3000
+      Database__Initialization: EnsureCreated
     ports:
       - "8081:8080"
     depends_on:

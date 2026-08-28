@@ -41,7 +41,10 @@ public sealed class QrCodesController(IQrCodeService service, IConfiguration con
 
     private object WithShortUrl(QrCodeResponse qrCode)
     {
-        var baseUrl = configuration["PublicApiBaseUrl"]?.TrimEnd('/') ?? string.Empty;
+        var configuredBaseUrl = configuration["PublicApiBaseUrl"]?.TrimEnd('/');
+        var baseUrl = string.IsNullOrWhiteSpace(configuredBaseUrl)
+            ? $"{Request.Scheme}://{Request.Host}"
+            : configuredBaseUrl;
         return new
         {
             qrCode.Id,

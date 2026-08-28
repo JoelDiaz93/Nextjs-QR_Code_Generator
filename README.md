@@ -228,14 +228,23 @@ The smoke test verifies health, frontend availability, registration/login, dynam
 ## Free-tier deployment target
 
 ```text
-Next.js            -> Vercel Hobby (portfolio MVP)
-ASP.NET Core API   -> Azure Container Apps Consumption
-PostgreSQL         -> Neon Free
-Container registry -> GitHub Container Registry
-CI/CD              -> GitHub Actions
+Next.js            -> Vercel Hobby (personal/non-commercial portfolio MVP)
+ASP.NET Core API   -> Azure Container Apps Consumption (0.25 vCPU / 0.5 GiB / scale-to-zero)
+PostgreSQL         -> Neon Free (pooled PostgreSQL connection)
+Container registry -> GitHub Container Registry (public image)
+CI/CD              -> GitHub Actions + Vercel Git integration
 ```
 
-See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) and [`docs/PORTFOLIO.md`](docs/PORTFOLIO.md).
+Deployment preparation includes EF Core migration tooling, production-only migration mode, GHCR publication, Azure bootstrap scripts, cost guardrails, and cloud smoke testing.
+
+Before the first cloud deployment, generate and commit the real EF migration with:
+
+```powershell
+./scripts/create-initial-migration.ps1
+npm run test:backend
+```
+
+Then follow [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). The deployment review is recorded in [`docs/REVIEW_2026-08-28.md`](docs/REVIEW_2026-08-28.md).
 
 ## Additional docs
 

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+
+# Windows command files are the only exception.
+*.bat text eol=crlf
+*.cmd text eol=crlf

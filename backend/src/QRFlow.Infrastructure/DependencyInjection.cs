@@ -22,7 +22,12 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("Postgres")
             ?? throw new InvalidOperationException("Postgres connection string is required.");
 
-        services.AddDbContext<QrFlowDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddDbContext<QrFlowDbContext>(options =>
+            options.UseNpgsql(connectionString, npgsql =>
+                npgsql.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(5),
+                    errorCodesToAdd: null)));
         services.AddIdentityCore<IdentityUser<Guid>>(options =>
             {
                 options.Password.RequiredLength = 8;

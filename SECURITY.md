@@ -9,24 +9,29 @@ QRFlow is a portfolio MVP, not yet a commercial production SaaS.
 - owner-scoped QR and analytics queries
 - HTTP/HTTPS-only dynamic destinations
 - CORS allow-list
-- fixed-window rate limiting on public redirect traffic
+- per-client fixed-window rate limiting on public redirects
+- per-client authentication rate limiting
 - no persistence of raw client IP addresses
 - scan metadata length limits
 - centralized ProblemDetails exception handling
-- configuration/secrets injectable through environment variables
+- production JWT secret is required externally; there is no committed fallback signing secret
+- configuration/secrets injectable through environment variables / cloud secret references
+- `EnsureCreated` restricted to Development; production can require versioned EF migrations
+- non-root API container
 - health endpoint
+- GitHub CI includes npm high-severity audit and backend/frontend quality gates
 
 ## Required before commercial production
 
 - move browser session material from localStorage to secure HttpOnly cookies/BFF
 - refresh-token rotation/revocation
 - email verification and password recovery
-- rate limiting and lockout policy for authentication endpoints
-- EF Core migrations rather than automatic schema bootstrap
+- account lockout / more sophisticated credential-abuse controls
+- run EF migrations as a dedicated deployment job rather than application startup when scaling beyond one replica
 - audit logs and retention controls
 - stronger anti-abuse controls for redirect creation
 - CSP/security-header hardening
-- dependency/security scanning as release gates
+- centralized observability and alerting
 - explicit privacy and acceptable-use policies
 
 Never commit real secrets or production connection strings.

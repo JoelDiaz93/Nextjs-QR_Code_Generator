@@ -1,13 +1,23 @@
 name: Backend CI
 
 on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
   push:
     branches: [main]
-  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/backend-ci.yml"
+
+permissions:
+  contents: read
 
 jobs:
-  build-test:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend
@@ -18,4 +28,4 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet restore QRFlow.slnx
       - run: dotnet build QRFlow.slnx --configuration Release --no-restore
-      - run: dotnet test QRFlow.slnx --configuration Release --no-build
+      - run: dotnet test QRFlow.slnx --configuration Release --no-build --verbosity normal
