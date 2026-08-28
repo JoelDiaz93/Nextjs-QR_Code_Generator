@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QRFlow.Api/QRFlow.Api.csproj" />
+    <Project Path="src/QRFlow.Application/QRFlow.Application.csproj" />
+    <Project Path="src/QRFlow.Domain/QRFlow.Domain.csproj" />
+    <Project Path="src/QRFlow.Infrastructure/QRFlow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/QRFlow.UnitTests/QRFlow.UnitTests.csproj" />
+  </Folder>
+</Solution>

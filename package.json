@@ -1,28 +1,35 @@
 {
-  "name": "qr-app",
-  "version": "0.1.0",
+  "name": "qrflow",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:unit": "node --no-warnings --experimental-strip-types --test tests/unit/*.test.ts",
+    "test:smoke": "powershell -ExecutionPolicy Bypass -File scripts/smoke-local.ps1",
+    "quality": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "test:backend": "powershell -ExecutionPolicy Bypass -File scripts/test-backend-docker.ps1",
+    "quality:full": "npm run quality && npm run test:backend"
   },
   "dependencies": {
-    "clsx": "^2.1.0",
-    "framer-motion": "^11.0.5",
-    "next": "14.1.0",
-    "qrcode.react": "^3.1.0",
-    "react": "^18",
-    "react-dom": "^18",
-    "tailwind-merge": "^2.2.1"
+    "next": "16.3.3",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/react": "^18.2.57",
-    "autoprefixer": "^10.0.1",
-    "eslint": "^8",
-    "eslint-config-next": "14.1.0",
-    "postcss": "^8",
-    "tailwindcss": "^3.3.0"
+    "@tailwindcss/postcss": "^4.1.12",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "eslint": "^9.34.0",
+    "eslint-config-next": "16.3.3",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2"
   }
 }

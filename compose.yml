@@ -1,0 +1,40 @@
+name: qrflow
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: qrflow
+      POSTGRES_USER: qrflow
+      POSTGRES_PASSWORD: qrflow
+    ports:
+      - "5433:5432"
+    volumes:
+      - qrflow_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qrflow -d qrflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: src/QRFlow.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=qrflow;Username=qrflow;Password=qrflow
+      Jwt__Secret: local-development-secret-change-before-deployment-qrflow-2026
+      Jwt__Issuer: QRFlow.Api
+      Jwt__Audience: QRFlow.Web
+      Jwt__LifetimeMinutes: 120
+      PublicApiBaseUrl: http://localhost:8081
+      AllowedOrigins__0: http://localhost:3000
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  qrflow_pgdata:
