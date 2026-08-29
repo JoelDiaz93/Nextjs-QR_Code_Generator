@@ -11,6 +11,20 @@ test("production does not ship a fallback JWT signing secret", () => {
   assert.equal(/\"Secret\"\s*:/.test(appSettings), false);
 });
 
+test("public API URL uses a statically analyzable Next.js environment reference", () => {
+  const envConfig = read("src/shared/config/env.ts");
+
+  assert.match(
+    envConfig,
+    /process\.env\.NEXT_PUBLIC_API_URL/,
+  );
+
+  assert.doesNotMatch(
+    envConfig,
+    /process\.env\s*\[\s*name\s*\]/,
+  );
+});
+
 test("database bootstrap is development-only and cloud supports migrations", () => {
   const program = read("backend/src/QRFlow.Api/Program.cs");
   assert.match(program, /Database:Initialization/);
